@@ -121,7 +121,7 @@
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
   const hero = canvas.parentElement;
-  const palette = ['154,217,208', '183,162,243', '243,183,155'];
+  const palette = ['58,165,151', '123,92,214', '224,138,102'];
   let w = 0, h = 0, dpr = 1, nodes = [], running = false, raf = 0;
   const mouse = { x: -9999, y: -9999 };
 
@@ -161,7 +161,7 @@
         const dx = a.x - b.x, dy = a.y - b.y;
         const d2 = dx * dx + dy * dy;
         if (d2 < LINK * LINK) {
-          const alpha = (1 - Math.sqrt(d2) / LINK) * 0.28;
+          const alpha = (1 - Math.sqrt(d2) / LINK) * 0.22;
           ctx.strokeStyle = `rgba(${a.c},${alpha})`;
           ctx.lineWidth = 0.7;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -169,7 +169,7 @@
       }
       const md = Math.hypot(mouse.x - a.x, mouse.y - a.y);
       if (md < 200) {
-        ctx.strokeStyle = `rgba(245,189,165,${(1 - md / 200) * 0.45})`;
+        ctx.strokeStyle = `rgba(224,138,102,${(1 - md / 200) * 0.5})`;
         ctx.lineWidth = 0.8;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
